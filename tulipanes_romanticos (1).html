@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💐 Detalle Romántico con Tulipanes 💐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ffa726 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #f5576c;
+            transform: scale(1.1);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .garden {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .tulip {
+            cursor: pointer;
+            transform-origin: bottom center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tulip:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tulip svg {
+            width: 100%;
+            height: 200px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .tulip.bloomed svg {
+            animation: bloom 0.8s ease forwards;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+            50% { transform: scale(1.2) translateY(-10px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .card-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 3em;
+        }
+
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .puzzle-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            border: 3px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            background-size: 300% 300%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23FF6B9D;stop-opacity:1" /><stop offset="50%" style="stop-color:%23FFA07A;stop-opacity:1" /><stop offset="100%" style="stop-color:%23FFB347;stop-opacity:1" /></linearGradient><linearGradient id="petal1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23FF69B4;stop-opacity:1" /><stop offset="100%" style="stop-color:%23FF1493;stop-opacity:1" /></linearGradient><linearGradient id="petal2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23FFB347;stop-opacity:1" /><stop offset="100%" style="stop-color:%23FF8C00;stop-opacity:1" /></linearGradient><linearGradient id="petal3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23DDA0DD;stop-opacity:1" /><stop offset="100%" style="stop-color:%23BA55D3;stop-opacity:1" /></linearGradient></defs><rect width="600" height="600" fill="url(%23sky)"/><g transform="translate(150, 250)"><rect x="135" y="150" width="30" height="250" fill="%234CAF50"/><ellipse cx="150" cy="180" rx="40" ry="80" fill="url(%23petal1)"/><ellipse cx="110" cy="190" rx="35" ry="75" fill="url(%23petal1)" transform="rotate(-25 110 190)"/><ellipse cx="190" cy="190" rx="35" ry="75" fill="url(%23petal1)" transform="rotate(25 190 190)"/><ellipse cx="95" cy="215" rx="32" ry="65" fill="url(%23petal1)" transform="rotate(-40 95 215)"/><ellipse cx="205" cy="215" rx="32" ry="65" fill="url(%23petal1)" transform="rotate(40 205 215)"/></g><g transform="translate(350, 200)"><rect x="135" y="150" width="30" height="280" fill="%234CAF50"/><ellipse cx="150" cy="170" rx="42" ry="85" fill="url(%23petal2)"/><ellipse cx="108" cy="180" rx="38" ry="78" fill="url(%23petal2)" transform="rotate(-28 108 180)"/><ellipse cx="192" cy="180" rx="38" ry="78" fill="url(%23petal2)" transform="rotate(28 192 180)"/><ellipse cx="92" cy="208" rx="34" ry="68" fill="url(%23petal2)" transform="rotate(-42 92 208)"/><ellipse cx="208" cy="208" rx="34" ry="68" fill="url(%23petal2)" transform="rotate(42 208 208)"/></g><g transform="translate(50, 300)"><rect x="135" y="150" width="30" height="220" fill="%234CAF50"/><ellipse cx="150" cy="190" rx="38" ry="75" fill="url(%23petal3)"/><ellipse cx="112" cy="198" rx="34" ry="70" fill="url(%23petal3)" transform="rotate(-26 112 198)"/><ellipse cx="188" cy="198" rx="34" ry="70" fill="url(%23petal3)" transform="rotate(26 188 198)"/><ellipse cx="98" cy="220" rx="30" ry="62" fill="url(%23petal3)" transform="rotate(-38 98 220)"/><ellipse cx="202" cy="220" rx="30" ry="62" fill="url(%23petal3)" transform="rotate(38 202 220)"/></g><circle cx="100" cy="100" r="40" fill="%23FFF9E6" opacity="0.6"/><circle cx="500" cy="120" r="35" fill="%23FFF9E6" opacity="0.5"/><circle cx="300" cy="80" r="45" fill="%23FFF9E6" opacity="0.7"/></svg>');
+        }
+
+        .puzzle-piece:hover:not(.empty) {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .puzzle-piece.empty {
+            background: rgba(0,0,0,0.2);
+            cursor: default;
+            border: 3px dashed rgba(255,255,255,0.5);
+        }
+
+        .message-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .message-box h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .message-box p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .stats {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .bouquet-display {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .bouquet {
+            display: inline-block;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .score-display {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 10px;
+            border: 2px solid white;
+        }
+
+        /* Modal para mensajes personalizados */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 600px;
+            margin: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideIn 0.5s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #f5576c;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .modal-content p {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.5);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            position: absolute;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-rain" id="heartRain"></div>
+
+    <!-- Modal para mensajes románticos -->
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal-content">
+            <h2 id="modalTitle"></h2>
+            <p id="modalMessage"></p>
+            <button class="modal-close" onclick="closeModal()">Continuar ❤️</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>💐 Jardín Romántico de Tulipanes 💐</h1>
+            <p style="font-size: 1.3em;">Un detalle especial con los colores del atardecer</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('garden')">🌷 Jardín</button>
+            <button class="tab-btn" onclick="showTab('memory')">🎴 Memoria</button>
+            <button class="tab-btn" onclick="showTab('puzzle')">🧩 Rompecabezas</button>
+            <button class="tab-btn" onclick="showTab('message')">💌 Mensaje</button>
+        </div>
+
+        <!-- Jardín de Tulipanes -->
+        <div id="garden" class="content-section active">
+            <div class="stats">
+                <div class="score-display">Tulipanes florecidos: <span id="tulipCount">0</span>/12</div>
+            </div>
+            <div class="bouquet-display">
+                <div class="bouquet" id="bouquet"></div>
+            </div>
+            <div class="message-box" style="margin-bottom: 20px;">
+                <h2>¡Haz florecer los tulipanes! 🌷</h2>
+                <p>Haz clic en cada tulipán para verlo florecer con los hermosos colores del atardecer</p>
+            </div>
+            <div class="garden" id="tulipGarden"></div>
+        </div>
+
+        <!-- Juego de Memoria -->
+        <div id="memory" class="content-section">
+            <div class="stats">
+                <div class="score-display">Movimientos: <span id="moves">0</span></div>
+                <div class="score-display">Parejas: <span id="pairs">0</span>/8</div>
+            </div>
+            <div class="message-box" style="margin-bottom: 20px;">
+                <h2>Juego de Memoria Romántica 💕</h2>
+                <p>Encuentra las parejas de corazones y flores. ¡Cada pareja es un símbolo de amor!</p>
+                <button class="btn" onclick="resetMemoryGame()">Reiniciar Juego</button>
+            </div>
+            <div class="card-game" id="cardGame"></div>
+        </div>
+
+        <!-- Rompecabezas -->
+        <div id="puzzle" class="content-section">
+            <div class="stats">
+                <div class="score-display">Movimientos: <span id="puzzleMoves">0</span></div>
+            </div>
+            <div class="puzzle-container">
+                <h2 style="text-align: center; color: #f5576c; margin-bottom: 20px;">Rompecabezas del Amor 🧩</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Completa la hermosa imagen de tulipanes del atardecer. ¡Mueve las piezas junto al espacio vacío!</p>
+                
+                <!-- Imagen de referencia -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">📸 Imagen de referencia:</p>
+                    <div style="display: inline-block; border: 3px solid #f5576c; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                        <svg width="150" height="150" viewBox="0 0 600 600" style="display: block;">
+                            <defs>
+                                <linearGradient id="sky-ref" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FF6B9D;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#FFA07A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FFB347;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="petal1-ref" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="petal2-ref" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFB347;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="petal3-ref" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#DDA0DD;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#BA55D3;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="600" height="600" fill="url(#sky-ref)"/>
+                            <g transform="translate(150, 250)">
+                                <rect x="135" y="150" width="30" height="250" fill="#4CAF50"/>
+                                <ellipse cx="150" cy="180" rx="40" ry="80" fill="url(#petal1-ref)"/>
+                                <ellipse cx="110" cy="190" rx="35" ry="75" fill="url(#petal1-ref)" transform="rotate(-25 110 190)"/>
+                                <ellipse cx="190" cy="190" rx="35" ry="75" fill="url(#petal1-ref)" transform="rotate(25 190 190)"/>
+                                <ellipse cx="95" cy="215" rx="32" ry="65" fill="url(#petal1-ref)" transform="rotate(-40 95 215)"/>
+                                <ellipse cx="205" cy="215" rx="32" ry="65" fill="url(#petal1-ref)" transform="rotate(40 205 215)"/>
+                            </g>
+                            <g transform="translate(350, 200)">
+                                <rect x="135" y="150" width="30" height="280" fill="#4CAF50"/>
+                                <ellipse cx="150" cy="170" rx="42" ry="85" fill="url(#petal2-ref)"/>
+                                <ellipse cx="108" cy="180" rx="38" ry="78" fill="url(#petal2-ref)" transform="rotate(-28 108 180)"/>
+                                <ellipse cx="192" cy="180" rx="38" ry="78" fill="url(#petal2-ref)" transform="rotate(28 192 180)"/>
+                                <ellipse cx="92" cy="208" rx="34" ry="68" fill="url(#petal2-ref)" transform="rotate(-42 92 208)"/>
+                                <ellipse cx="208" cy="208" rx="34" ry="68" fill="url(#petal2-ref)" transform="rotate(42 208 208)"/>
+                            </g>
+                            <g transform="translate(50, 300)">
+                                <rect x="135" y="150" width="30" height="220" fill="#4CAF50"/>
+                                <ellipse cx="150" cy="190" rx="38" ry="75" fill="url(#petal3-ref)"/>
+                                <ellipse cx="112" cy="198" rx="34" ry="70" fill="url(#petal3-ref)" transform="rotate(-26 112 198)"/>
+                                <ellipse cx="188" cy="198" rx="34" ry="70" fill="url(#petal3-ref)" transform="rotate(26 188 198)"/>
+                                <ellipse cx="98" cy="220" rx="30" ry="62" fill="url(#petal3-ref)" transform="rotate(-38 98 220)"/>
+                                <ellipse cx="202" cy="220" rx="30" ry="62" fill="url(#petal3-ref)" transform="rotate(38 202 220)"/>
+                            </g>
+                            <circle cx="100" cy="100" r="40" fill="#FFF9E6" opacity="0.6"/>
+                            <circle cx="500" cy="120" r="35" fill="#FFF9E6" opacity="0.5"/>
+                            <circle cx="300" cy="80" r="45" fill="#FFF9E6" opacity="0.7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+                <div style="text-align: center;">
+                    <button class="btn" onclick="shufflePuzzle()">Mezclar Puzzle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje Romántico -->
+        <div id="message" class="content-section">
+            <div class="message-box">
+                <h2>💖 Un Mensaje Especial Para Ti 💖</h2>
+                <p>Como los tulipanes que florecen con los colores del atardecer, así florece mi amor por ti cada día.</p>
+                <p><strong>Eres linda</strong> en todos los sentidos: tu sonrisa ilumina hasta el día más gris, tu mirada refleja la bondad de tu alma.</p>
+                <p><strong>Eres inteligente</strong> de una manera que me sorprende constantemente. Tu forma de ver el mundo, de resolver problemas, de entender las cosas... simplemente increíble.</p>
+                <p><strong>Eres una gran persona</strong>, de esas que ya no abundan. Tu corazón es enorme y tu empatía no tiene límites.</p>
+                <p>Y lo que más valoro: pese a todas mis ocurrencias, mis locuras, mis errores... <strong>siempre me perdonas</strong>. Eso habla de la grandeza de tu corazón.</p>
+                <p><strong>Vales por mil</strong>, no por cien, por MIL. Eres única, irreemplazable, especial en todos los sentidos.</p>
+                <p>Lo mucho que importas en mi vida no puede medirse con palabras, solo con acciones y con este amor infinito que siento por ti.</p>
+                <p style="font-size: 1.5em; margin-top: 30px; color: #f5576c;">✨ Cada pétalo de estos tulipanes es una razón por la cual te hace especial aty  ✨</p>
+                <p style="font-size: 1.3em; margin-top: 20px;">Gracias por ser TÚ. Gracias por existir en mi vida. 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar mensajes personalizados
+        function showCustomMessage(title, message) {
+            const modal = document.getElementById('messageModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modal.classList.add('show');
+            
+            // Crear confetti
+            createConfetti();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('messageModal');
+            modal.classList.remove('show');
+        }
+
+        function createConfetti() {
+            const colors = ['#f5576c', '#f093fb', '#ffa726', '#FF6B9D', '#FFB347'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Colores del atardecer
+        const sunsetColors = [
+            ['#FF6B9D', '#C44569'], // Rosa
+            ['#FFA07A', '#FF6347'], // Coral
+            ['#FFB347', '#FF8C00'], // Naranja
+            ['#DDA0DD', '#BA55D3'], // Púrpura claro
+            ['#FF69B4', '#FF1493'], // Rosa fuerte
+            ['#F4A460', '#D2691E'], // Durazno
+        ];
+
+        // Inicializar jardín
+        let tulipCount = 0;
+        const garden = document.getElementById('tulipGarden');
+        const bouquet = document.getElementById('bouquet');
+
+        function createTulip(index) {
+            const tulip = document.createElement('div');
+            tulip.className = 'tulip';
+            const colors = sunsetColors[index % sunsetColors.length];
+            
+            tulip.innerHTML = `
+                <svg viewBox="0 0 100 200">
+                    <defs>
+                        <linearGradient id="gradient${index}" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:${colors[0]};stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:${colors[1]};stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Tallo -->
+                    <rect x="47" y="80" width="6" height="120" fill="#4CAF50"/>
+                    <!-- Hojas -->
+                    <ellipse cx="35" cy="130" rx="15" ry="30" fill="#45a049" transform="rotate(-30 35 130)"/>
+                    <ellipse cx="65" cy="150" rx="15" ry="30" fill="#45a049" transform="rotate(30 65 150)"/>
+                    <!-- Pétalos -->
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#gradient${index})"/>
+                    <ellipse cx="30" cy="55" rx="18" ry="35" fill="url(#gradient${index})" transform="rotate(-25 30 55)"/>
+                    <ellipse cx="70" cy="55" rx="18" ry="35" fill="url(#gradient${index})" transform="rotate(25 70 55)"/>
+                    <ellipse cx="23" cy="70" rx="16" ry="30" fill="url(#gradient${index})" transform="rotate(-40 23 70)"/>
+                    <ellipse cx="77" cy="70" rx="16" ry="30" fill="url(#gradient${index})" transform="rotate(40 77 70)"/>
+                </svg>
+            `;
+
+            tulip.onclick = () => bloomTulip(tulip, index);
+            garden.appendChild(tulip);
+        }
+
+        function bloomTulip(tulip, index) {
+            if (!tulip.classList.contains('bloomed')) {
+                tulip.classList.add('bloomed');
+                tulipCount++;
+                document.getElementById('tulipCount').textContent = tulipCount;
+                createHeart();
+                addToBouquet(index);
+                
+                if (tulipCount === 12) {
+                    setTimeout(() => {
+                        showCustomMessage(
+                            '🌷 ¡Has florecido todos los tulipanes! 🌷',
+                            'Así como has hecho florecer cada tulipán, tú haces florecer mi vida cada día. Eres una persona increíblemente linda, inteligente y especial. No importan mis ocurrencias o errores, siempre me perdonas con ese corazón enorme que tienes. Eres única y vales por mil. Gracias por ser como eres. 💖'
+                        );
+                    }, 500);
+                }
+            }
+        }
+
+        function addToBouquet(index) {
+            const colors = sunsetColors[index % sunsetColors.length];
+            const miniTulip = document.createElement('span');
+            miniTulip.style.fontSize = '40px';
+            miniTulip.style.margin = '0 5px';
+            miniTulip.textContent = '🌷';
+            miniTulip.style.filter = `hue-rotate(${index * 30}deg)`;
+            bouquet.appendChild(miniTulip);
+        }
+
+        // Crear 12 tulipanes
+        for (let i = 0; i < 12; i++) {
+            createTulip(i);
+        }
+
+        // Lluvia de corazones
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('heartRain').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(createHeart, 2000);
+
+        // Juego de Memoria
+        const symbols = ['❤️', '💕', '🌹', '💖', '🌷', '💗', '🌺', '💝'];
+        let memoryCards = [...symbols, ...symbols];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createMemoryGame() {
+            const cardGame = document.getElementById('cardGame');
+            cardGame.innerHTML = '';
+            shuffleArray(memoryCards);
+
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = `
+                    <div class="card-front">❓</div>
+                    <div class="card-back">${symbol}</div>
+                `;
+                card.onclick = () => flipCard(card, symbol, index);
+                cardGame.appendChild(card);
+            });
+        }
+
+        function flipCard(card, symbol, index) {
+            if (flippedCards.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+                card.classList.add('flipped');
+                flippedCards.push({ card, symbol, index });
+
+                if (flippedCards.length === 2) {
+                    moves++;
+                    document.getElementById('moves').textContent = moves;
+
+                    if (flippedCards[0].symbol === flippedCards[1].symbol && flippedCards[0].index !== flippedCards[1].index) {
+                        flippedCards.forEach(item => item.card.classList.add('matched'));
+                        matchedPairs++;
+                        document.getElementById('pairs').textContent = matchedPairs;
+                        flippedCards = [];
+
+                        if (matchedPairs === 8) {
+                            setTimeout(() => {
+                                showCustomMessage(
+                                    '💕 ¡Has encontrado todas las parejas! 💕',
+                                    'Tu inteligencia brilla en cada reto que enfrentas. Eres tan especial que haces que todo valga la pena, y aunque a veces mis ocurrencias puedan sacarte de quicio, siempre me recibes con esa sonrisa que ilumina mi mundo. Eres mi pareja perfecta en este juego llamado vida. 💗'
+                                );
+                            }, 500);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flippedCards.forEach(item => item.card.classList.remove('flipped'));
+                            flippedCards = [];
+                        }, 1000);
+                    }
+                }
+            }
+        }
+
+        function resetMemoryGame() {
+            memoryCards = [...symbols, ...symbols];
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            document.getElementById('moves').textContent = 0;
+            document.getElementById('pairs').textContent = 0;
+            createMemoryGame();
+        }
+
+        createMemoryGame();
+
+        // Rompecabezas
+        let puzzleState = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        let puzzleMoves = 0;
+
+        function createPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+
+            puzzleState.forEach((pos, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                
+                if (pos === 8) {
+                    piece.classList.add('empty');
+                } else {
+                    // Calcular la posición de fondo para cada pieza
+                    const row = Math.floor(pos / 3);
+                    const col = pos % 3;
+                    piece.style.backgroundPosition = `${-col * 100}% ${-row * 100}%`;
+                    piece.onclick = () => movePiece(index);
+                }
+                grid.appendChild(piece);
+            });
+        }
+
+        function movePiece(index) {
+            const emptyIndex = puzzleState.indexOf(8);
+            const validMoves = [
+                emptyIndex - 3, // arriba
+                emptyIndex + 3, // abajo
+                emptyIndex - 1, // izquierda
+                emptyIndex + 1  // derecha
+            ];
+
+            // Validar bordes
+            if (emptyIndex % 3 === 0) validMoves.splice(2, 1); // borde izquierdo
+            if (emptyIndex % 3 === 2) validMoves.splice(3, 1); // borde derecho
+
+            if (validMoves.includes(index)) {
+                [puzzleState[index], puzzleState[emptyIndex]] = [puzzleState[emptyIndex], puzzleState[index]];
+                puzzleMoves++;
+                document.getElementById('puzzleMoves').textContent = puzzleMoves;
+                createPuzzle();
+
+                if (checkPuzzleWin()) {
+                    setTimeout(() => {
+                        showCustomMessage(
+                            '🧩 ¡Has completado el rompecabezas! 🧩',
+                            ' Tu paciencia es tan grande como tu corazón, y aunque a veces soy un desastre con mis ocurrencias, siempre me perdonas y me apoyas. Eres hermosa por dentro y por fuera, inteligente más allá de las palabras, y lo más importante: eres genuina. No cambiaría nada de ti. Vales más que mil personas juntas. Gracias por existir en mi vida. ✨'
+                        );
+                    }, 300);
+                }
+            }
+        }
+
+        function checkPuzzleWin() {
+            return puzzleState.every((pos, index) => pos === index);
+        }
+
+        function shufflePuzzle() {
+            // Mezclar asegurando que sea resoluble
+            for (let i = 0; i < 200; i++) {
+                const emptyIndex = puzzleState.indexOf(8);
+                const possibleMoves = [];
+                if (emptyIndex >= 3) possibleMoves.push(emptyIndex - 3);
+                if (emptyIndex < 6) possibleMoves.push(emptyIndex + 3);
+                if (emptyIndex % 3 !== 0) possibleMoves.push(emptyIndex - 1);
+                if (emptyIndex % 3 !== 2) possibleMoves.push(emptyIndex + 1);
+                
+                const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                [puzzleState[emptyIndex], puzzleState[randomMove]] = [puzzleState[randomMove], puzzleState[emptyIndex]];
+            }
+            puzzleMoves = 0;
+            document.getElementById('puzzleMoves').textContent = 0;
+            createPuzzle();
+        }
+
+        createPuzzle();
+        
+        // Auto-mezclar después de 2 segundos para que el usuario vea primero la imagen completa
+        setTimeout(() => {
+            shufflePuzzle();
+        }, 2000);
+
+        // Cambiar entre pestañas
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            sections.forEach(section => section.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
